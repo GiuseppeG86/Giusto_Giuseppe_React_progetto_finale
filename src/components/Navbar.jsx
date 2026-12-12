@@ -19,6 +19,8 @@ function Navbar () {
               <div className="flex gap-2">
                 <input type="text" placeholder="Search" className="input w-24 md:w-auto" onChange={handleChange}/>
                 <Link className="btn p-1" to={`search/${slug}`}><CiSearch className="w-8 h-8"/></Link>
+                <Link className="font-electro py-2 px-1" to={routes.register}>Register</Link>
+                <Link className="font-electro py-2 px-1" to={routes.login}>Login</Link>
                 <div className="dropdown dropdown-end">
                   <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
                     <div className="w-10 rounded-full">

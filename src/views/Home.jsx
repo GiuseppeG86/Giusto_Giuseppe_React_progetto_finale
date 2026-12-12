@@ -6,7 +6,7 @@ function Home () {
 
     const data = useLoaderData();
     const allGames = data.results;
-    console.log(allGames);
+    // console.log(allGames);
     
 
     return (

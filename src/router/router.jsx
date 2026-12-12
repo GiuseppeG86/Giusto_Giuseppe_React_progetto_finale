@@ -5,6 +5,9 @@ import Home from "../views/Home";
 import { getAllGames, getSearchedGames, getAllGenres, getGenre } from "./LOADER.JS";
 import Search from "../views/Search";
 import Genre from "../components/Genre";
+import LayoutAuth from "../components/LayoutAuth";
+import Register from "../views/Auth/Register";
+import Login from "../views/Auth/Login";
 
 const router = createBrowserRouter([
     {   path: routes.home,
@@ -25,6 +28,20 @@ const router = createBrowserRouter([
                 path: routes.genre,
                 Component: Genre,
                 loader: getGenre
+            }
+        ]
+    },
+    {
+        path: '/auth',
+        Component: LayoutAuth,
+        children: [
+            {
+                path: routes.register,
+                Component: Register
+            },
+            {
+                path: routes.login,
+                Component: Login
             }
         ]
     }
