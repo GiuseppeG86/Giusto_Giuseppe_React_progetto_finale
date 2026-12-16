@@ -8,6 +8,7 @@ import Genre from "../components/Genre";
 import LayoutAuth from "../components/LayoutAuth";
 import Register from "../views/Auth/Register";
 import Login from "../views/Auth/Login";
+import Profile from "../views/Auth/Profile";
 
 const router = createBrowserRouter([
     {   path: routes.home,
@@ -42,6 +43,10 @@ const router = createBrowserRouter([
             {
                 path: routes.login,
                 Component: Login
+            },
+            {
+                path: routes.profile,
+                Component: Profile,
             }
         ]
     }

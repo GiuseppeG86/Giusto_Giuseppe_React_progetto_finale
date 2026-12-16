@@ -9,7 +9,7 @@ function Register () {
     const navigate = useNavigate();
     const {signUp} = useContext(UserContext);
 
-    async function showData (user_data) {
+    async function submit (user_data) {
         await signUp({
           email: user_data.email,
           password: user_data.password,
@@ -21,7 +21,7 @@ function Register () {
             }
           }
         })
-        console.log(data);
+        // console.log(data);
         
         navigate('/');
     }    
@@ -33,13 +33,13 @@ function Register () {
                 <div className="flex justify-center">
                   <legend className="fieldset-legend text-xl m-0">Register</legend>
                 </div>
-                <form action="" onSubmit={handleSubmit(showData)}>    
+                <form action="" onSubmit={handleSubmit(submit)}>    
                     <input type="text" className="input my-3" placeholder="First Name"
                         {...register("first_name", {required: "Field required"})} />
                     {errors.first_name && ( <p role="alert" className="p-1 bg-red-600 inline rounded-sm font-semibold text-sm">{errors.first_name.message}</p>)}    
                     <input type="text" className="input my-3" placeholder="Last Name"
                         {...register("last_name", {required: "Field required"})} />
-                    {errors.lName && ( <p role="alert" className="p-1 bg-red-600 inline rounded-sm font-semibold text-sm">{errors.last_name.message}</p>)}    
+                    {errors.last_name && ( <p role="alert" className="p-1 bg-red-600 inline rounded-sm font-semibold text-sm">{errors.last_name.message}</p>)}    
                     <input type="text" className="input my-3" placeholder="Username"
                         {...register("username", {required: "Field required"})} />
                     {errors.username && ( <p role="alert" className="p-1 bg-red-600 inline rounded-sm font-semibold text-sm">{errors.username.message}</p>)}    
@@ -51,10 +51,8 @@ function Register () {
                     {errors.password && ( <p role="alert" className="p-1 bg-red-600 inline rounded-sm font-semibold text-sm">{errors.password.message}</p>)}                    
                     <div className="flex justify-center">
                     <button className="btn btn-neutral mt-4">Register</button>
-                    </div> 
-                    
+                    </div>                    
                 </form>
-
             </fieldset>
         </div>
         </>
