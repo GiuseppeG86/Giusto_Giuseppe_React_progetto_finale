@@ -20,7 +20,7 @@ function Navbar () {
     await navigate('/');
     signOut();
   }
-  console.log(user);
+  // console.log(user);
   
 
     return (
